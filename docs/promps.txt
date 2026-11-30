@@ -1,0 +1,15 @@
+#Steering 
+Lee el archivo /docs/ingenieria-estandares-corp.md y transfórmalo en archivos de Steering modulares dentro de .kiro/steering/. Sepáralos claramente por dominio técnico (seguridad PCI DSS, arquitectura batch y estándares C#, frontend Angular, bases de datos SQL) y configura el frontmatter YAML (inclusion y fileMatchPattern) adecuado para cada uno:
+
+Seguridad PCI DSS (pci-security.md): Configúralo con inclusion: always para que aplique de forma transversal en todo el proyecto.
+
+Backend .NET y Arquitectura Batch (dotnet-batch-standards.md): Configúralo con inclusion: fileMatch y fileMatchPattern: "**/*.cs".
+
+Frontend Angular (angular-frontend.md): Configúralo con inclusion: fileMatch y fileMatchPattern: "**/*.{ts,html}".
+
+Bases de Datos SQL (sql-database.md): Configúralo con inclusion: fileMatch y fileMatchPattern: "**/*.sql".
+
+Asegúrate de que cada archivo sea conciso, accionable para un agente y conserve todas las reglas obligatorias y prohibiciones del manual original sin perder detalle técnico.
+
+#Spec Driven
+Quiero refactorizar el proceso batch de conciliación nocturna (BatchProcessor) para optimizar su rendimiento, uso de memoria y tolerancia a fallos, alineándolo estrictamente con todos nuestros estándares corporativos y de cumplimiento PCI DSS definidos en .kiro/steering/.
