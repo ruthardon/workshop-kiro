@@ -41,3 +41,21 @@ Ejemplos:
 - 1,522.34 con cliente ACTIVE: 1,522.34 x 2% = 30.45
 
 Se rechazan (sin comision ni registro en BD) las transacciones con monto menor o igual a 0, moneda distinta de USD/DOP/EUR, o cliente `BLOCKED` o inexistente.
+
+## Configuracion, secretos y TLS
+Orden de precedencia: `appsettings.json` < user-secrets (solo Development) < variables de entorno < argumentos.
+`appsettings.json` contiene solo parametros no secretos (`Batch:*`, `Webhook:Url`); cualquiera se sobrescribe con `Batch__ChunkSize=200`, etc.
+
+**Desarrollo (user-secrets):**
+```bash
+cd src/BatchPagos
+dotnet user-secrets set "ConnectionStrings:Postgres" "Host=localhost;Database=pagos;Username=batch_user;Password=<pwd>"
+dotnet user-secrets set "Webhook:ApiKey" "<api-key>"
+dotnet run -- --Batch:BatchDate=2025-01-15
+```
+
+**Produccion (variables de entorno):** `ConnectionStrings__Postgres`, `Webhook__ApiKey`, `Webhook__Url`, `Batch__BatchDate`. Nunca en el repositorio ni en `docker-compose.yml` (este toma los valores de `.env`).
+
+**BatchDate:** `Batch:BatchDate` (`yyyy-MM-dd`) por configuracion, variable `Batch__BatchDate` (en compose: `BATCH_DATE`) o argumento `--Batch:BatchDate=...`. Si no se indica, se usa la fecha UTC actual.
+
+**TLS:** cuando el entorno no es `Development` (`DOTNET_ENVIRONMENT`, por defecto `Production`), la conexion a PostgreSQL usa `SSL Mode=Require` como minimo (se respeta `VerifyCA`/`VerifyFull` si ya estan en la cadena; se recomienda `VerifyFull`) y la version de TLS la negocia .NET 8 con el sistema operativo (TLS 1.2+). Npgsql 8 no permite fijar `SslProtocols`; configure en el servidor `ssl_min_protocol_version = 'TLSv1.2'` (valor por defecto de PostgreSQL 12+). El `docker-compose.yml` local define `DOTNET_ENVIRONMENT=Development` porque su Postgres no usa TLS.

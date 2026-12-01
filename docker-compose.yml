@@ -3,25 +3,53 @@ services:
     image: postgres:16-alpine
     container_name: batch-db
     environment:
-      POSTGRES_USER: batch_user
-      POSTGRES_PASSWORD: batch_pass
-      POSTGRES_DB: pagos
+      POSTGRES_USER: ${POSTGRES_USER:?defina POSTGRES_USER en .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?defina POSTGRES_PASSWORD en .env}
+      POSTGRES_DB: ${POSTGRES_DB:?defina POSTGRES_DB en .env}
     ports:
-      - "5432:5432"
+      - "127.0.0.1:5432:5432"
     volumes:
       - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+      - ./db/migrations:/migrations:ro
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U batch_user -d pagos"]
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
       interval: 3s
       timeout: 3s
       retries: 15
-
+  # Aplica las migraciones (idempotentes) tambien sobre volumenes ya existentes.
+  migrate:
+    image: postgres:16-alpine
+    container_name: batch-migrate
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PGHOST: db
+      PGUSER: ${POSTGRES_USER}
+      PGPASSWORD: ${POSTGRES_PASSWORD}
+      PGDATABASE: ${POSTGRES_DB}
+    volumes:
+      - ./db/migrations:/migrations:ro
+    command:
+      - sh
+      - -c
+      - 'for f in /migrations/*.sql; do echo "Aplicando $$f"; psql -v ON_ERROR_STOP=1 -f "$$f" || exit 1; done'
+    restart: "no"
   app:
     build: ./src/BatchPagos
     container_name: batch-app
     depends_on:
-      db:
-        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    environment:
+      # Secretos y cadena de conexion provienen del entorno (.env), no del codigo.
+      ConnectionStrings__Postgres: ${BATCH_DB_CONNECTION:?defina BATCH_DB_CONNECTION en .env}
+      Webhook__ApiKey: ${WEBHOOK_API_KEY:-}
+      # Parametros no secretos. Fuera de Development la app exige TLS 1.2+ hacia Postgres;
+      # el Postgres local de este compose no tiene TLS, por eso el default es Development.
+      DOTNET_ENVIRONMENT: ${DOTNET_ENVIRONMENT:-Development}
+      Batch__BatchDate: ${BATCH_DATE:-}
+      Webhook__Url: ${WEBHOOK_URL:-https://hooks.example.com/pagos}
     volumes:
       - ./data:/data
     # El batch es de ejecucion unica: se lanza con `docker compose run --rm app`
