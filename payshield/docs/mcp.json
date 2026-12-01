@@ -1,0 +1,60 @@
+{
+  "mcpServers": {
+    "drawio": {
+      "type": "http",
+      "url": "https://mcp.draw.io/mcp"
+    },
+    "figma": {
+      "url": "https://mcp.figma.com/mcp",
+      "disabled": false
+    },
+    "playwright": {
+      "command": "/opt/homebrew/bin/npx",
+      "args": [
+        "-y",
+        "@playwright/mcp@latest"
+      ],
+      "env": {
+        "PATH": "/opt/homebrew/bin:/usr/bin:/bin"
+      },
+      "disabled": true
+    },
+    "atlassian": {
+      "url": "https://mcp.atlassian.com/v2/mcp",
+      "disabled": true
+    },
+    "swagger-openapi": {
+      "command": "/opt/homebrew/bin/npx",
+      "args": [
+        "-y",
+        "@ivotoby/openapi-mcp-server@1.18.0"
+      ],
+      "env": {
+        "PATH": "/opt/homebrew/bin:/usr/bin:/bin",
+        "API_BASE_URL": "http://localhost:3000",
+        "OPENAPI_SPEC_PATH": "http://localhost:3000/api-docs.json"
+      },
+      "disabled": true,
+      "autoApprove": []
+    }
+  },
+  "powers": {
+    "mcpServers": {
+      "power-aws-infrastructure-as-code-awslabs.aws-iac-mcp-server": {
+        "command": "/opt/homebrew/bin/uvx",
+        "args": [
+          "awslabs.aws-iac-mcp-server@latest"
+        ],
+        "env": {
+          "AWS_PROFILE": "your-named-profile",
+          "FASTMCP_LOG_LEVEL": "ERROR"
+        },
+        "disabled": true
+      },
+      "power-postman-postman": {
+        "url": "https://mcp.postman.com/minimal",
+        "disabled": true
+      }
+    }
+  }
+}

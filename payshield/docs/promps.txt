@@ -1,0 +1,46 @@
+#Mcp Drawio
+Genera dos diagramas técnicos usando el mcp de Draw.io: El primero el diagrama de arquitectura de la aplicacion y el Diagrama Entidad-Relación mostrando las llaves, tipo de dato y todas las columnas.
+
+#Mcp Figma
+Analiza los estilos, paleta de colores, tipografía y estructura de componentes del frontend actual en Angular y utiliza las herramientas del MCP de Figma para diseñar y crear un archivo de Figma llamado "Nueva Venta - Simulador de Cobro": Un formulario limpio dividido en dos columnas: a la izquierda los datos de la venta (Comercio, Monto, Número de Tarjeta) y a la derecha una vista previa de cómo el sistema tokeniza/enmascara el PAN (453201******8899) y calcula la comisión en tiempo real.
+
+#Mcp Playwright
+Utiliza las herramientas del MCP de Playwright para abrir nuestra aplicación web PayShield en http://localhost:4200 (verifica primero que el frontend y el backend estén levantados) y ejecuta la siguiente prueba de validación visual, funcional y de cumplimiento PCI DSS sobre la pantalla actual de Cierre del día:
+Navegación y Auditoría Visual (PCI DSS):
+Navega a la vista principal "Cierre del día" y asegúrate de que esté seleccionado el Lote #4 (Mar 01/12 - Pendiente).
+Inspecciona el texto visible en el DOM y verifica que ningún número de tarjeta aparezca en claro (16 dígitos seguidos); confirma que todos los registros muestran el formato enmascarado reglamentario (ej. 545454******5584, 521234******9256, 453201******8390) junto con su insignia PCI.
+Toma una captura de pantalla inicial como evidencia (evidencia-1-estado-inicial.png).
+
+#Power Postman
+Inspecciona todos los Controllers / Endpoints de nuestro backend en .NET 8 (src/...) y utiliza el Power de Postman (y guarda también una copia en postman/PayShield-API.postman_collection.json y postman/PayShield-Local.postman_environment.json) para crear una colección completa de pruebas llamada PayShield - Suite E2E
+
+#Hook
+Crea un nuevo Agent Hook en .kiro/hooks/postman-sync.kiro.hook (habilitado por defecto) que se dispare cada vez que se guarde o cree un archivo (fileEdited / fileCreated) dentro de **/Controllers/*.cs (o donde se definan los endpoints de la API en .NET).
+
+Instrucción que debe ejecutar el Hook:
+Se detectaron cambios en los endpoints de la API de PayShield. Realiza las siguientes acciones automáticamente:
+
+Analiza las rutas ([HttpGet], [HttpPost], [HttpPut], [HttpDelete]), parámetros de consulta, cabeceras y modelos DTO (sealed record) del archivo controlador modificado.
+
+Actualiza el archivo local postman/PayShield-API.postman_collection.json (y sincroniza los cambios utilizando las herramientas del Power de Postman si está disponible) agregando los nuevos endpoints o actualizando los cuerpos JSON (payloads) y URLs existentes.
+
+Asegúrate de que cada endpoint nuevo o modificado mantenga la cabecera global X-Correlation-Id y conserve los scripts de prueba automatizados (pm.test) que validan:
+
+Códigos de respuesta HTTP esperados y tiempo de respuesta < 500ms.
+
+Auditoría de seguridad PCI DSS: verificar mediante expresiones regulares que el responseBody no exponga ningún PAN sin enmascarar (/\b\d{13,19}\b/) ni propiedades sensibles prohibidas (cvv, cvc, pin, panHash).
+
+Resume brevemente qué endpoints se agregaron o actualizaron en la colección."
+
+#Prueba Hook
+Agrega un nuevo endpoint GET /api/dashboard/saludo en nuestro controlador de dashboard (DashboardController.cs) que reciba un parámetro de consulta nombre (por ejemplo ?nombre=Carlos) y devuelva un JSON con un saludo personalizado (Hola {nombre}, bienvenido al sistema PayShield), la fecha/hora actual en UTC y el estado operativo del servicio, cumpliendo con nuestros estándares de .NET (uso de ILogger<T>, CancellationToken y DTO inmutable sealed record).
+
+#Prompt Workflow
+Crea un Workflow reutilizable en .kiro/workflows/auditoria-pre-pr.md llamado Auditoría Pre-PR y Cumplimiento PCI DSS que ejecute secuencialmente los siguientes pasos cuando lo invoquemos:
+Inspección de cambios: Revisa los archivos modificados en el espacio de trabajo actual (git status / git diff).
+Validación contra Steerings: Audita cada archivo .cs, .ts, .html y .sql modificado frente a nuestras reglas en .kiro/steering/ (cero Console.WriteLine/console.log, cero any, uso de DECIMAL(19,4), propagación de CancellationToken y enmascaramiento obligatorio de PAN).
+Ciclo de Ejecución y Reparación de Pruebas (Máximo 3 iteraciones):
+Ejecuta dotnet test en la terminal y corre la validación de contratos con la colección de Postman.
+Condición de ciclo: Si alguna prueba unitaria o validación de Postman falla, analiza el error, aplica la corrección en el código respetando los Steerings y vuelve a ejecutar las pruebas automáticamente.
+Repite este ciclo hasta que el 100% de las pruebas pasen o se alcance el límite de 3 intentos (si persiste el fallo tras 3 intentos, detente y reporta el error detallado).
+Reporte Ejecutivo: Genera un resumen final en formato tabla indicando cuántas iteraciones de prueba fueron necesarias, qué reglas pasaron y un borrador listo para la descripción del Pull Request.
