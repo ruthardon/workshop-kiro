@@ -1,0 +1,419 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Actualizar `BatchPagos.csproj` y `Dockerfile` al estándar corporativo": [
+      {
+        "executionId": "c2a9615e-b2d8-4306-a65b-554f650ac9b5",
+        "chatSessionId": "sess_e675f730-d88e-4455-8f0f-4f1cadbf778f",
+        "timestamp": 1796136178482
+      },
+      {
+        "executionId": "c2a9615e-b2d8-4306-a65b-554f650ac9b5",
+        "chatSessionId": "sess_e675f730-d88e-4455-8f0f-4f1cadbf778f",
+        "timestamp": 1796136184762
+      },
+      {
+        "executionId": "c2a9615e-b2d8-4306-a65b-554f650ac9b5",
+        "chatSessionId": "sess_e675f730-d88e-4455-8f0f-4f1cadbf778f",
+        "timestamp": 1796136213172
+      }
+    ],
+    "1.2 Crear el proyecto `BatchPagos.Tests`": [
+      {
+        "executionId": "c2a9615e-b2d8-4306-a65b-554f650ac9b5",
+        "chatSessionId": "sess_e675f730-d88e-4455-8f0f-4f1cadbf778f",
+        "timestamp": 1796136178620
+      },
+      {
+        "executionId": "c2a9615e-b2d8-4306-a65b-554f650ac9b5",
+        "chatSessionId": "sess_e675f730-d88e-4455-8f0f-4f1cadbf778f",
+        "timestamp": 1796136218485
+      },
+      {
+        "executionId": "c2a9615e-b2d8-4306-a65b-554f650ac9b5",
+        "chatSessionId": "sess_e675f730-d88e-4455-8f0f-4f1cadbf778f",
+        "timestamp": 1796136306944
+      }
+    ],
+    "2.1 Crear scripts de migración versionados e idempotentes": [
+      {
+        "executionId": "c2a9615e-b2d8-4306-a65b-554f650ac9b5",
+        "chatSessionId": "sess_e675f730-d88e-4455-8f0f-4f1cadbf778f",
+        "timestamp": 1796136178773
+      },
+      {
+        "executionId": "c2a9615e-b2d8-4306-a65b-554f650ac9b5",
+        "chatSessionId": "sess_e675f730-d88e-4455-8f0f-4f1cadbf778f",
+        "timestamp": 1796136218599
+      },
+      {
+        "executionId": "c2a9615e-b2d8-4306-a65b-554f650ac9b5",
+        "chatSessionId": "sess_e675f730-d88e-4455-8f0f-4f1cadbf778f",
+        "timestamp": 1796136306510
+      }
+    ],
+    "2.2 Integrar la aplicación de migraciones al arranque del entorno": [
+      {
+        "executionId": "c2a9615e-b2d8-4306-a65b-554f650ac9b5",
+        "chatSessionId": "sess_e675f730-d88e-4455-8f0f-4f1cadbf778f",
+        "timestamp": 1796136178883
+      },
+      {
+        "executionId": "c2a9615e-b2d8-4306-a65b-554f650ac9b5",
+        "chatSessionId": "sess_e675f730-d88e-4455-8f0f-4f1cadbf778f",
+        "timestamp": 1796136313113
+      },
+      {
+        "executionId": "c2a9615e-b2d8-4306-a65b-554f650ac9b5",
+        "chatSessionId": "sess_e675f730-d88e-4455-8f0f-4f1cadbf778f",
+        "timestamp": 1796136387977
+      }
+    ],
+    "3.1 Implementar los modelos y `BatchOptions`": [
+      {
+        "executionId": "c2a9615e-b2d8-4306-a65b-554f650ac9b5",
+        "chatSessionId": "sess_e675f730-d88e-4455-8f0f-4f1cadbf778f",
+        "timestamp": 1796136178972
+      },
+      {
+        "executionId": "c2a9615e-b2d8-4306-a65b-554f650ac9b5",
+        "chatSessionId": "sess_e675f730-d88e-4455-8f0f-4f1cadbf778f",
+        "timestamp": 1796136218670
+      },
+      {
+        "executionId": "c2a9615e-b2d8-4306-a65b-554f650ac9b5",
+        "chatSessionId": "sess_e675f730-d88e-4455-8f0f-4f1cadbf778f",
+        "timestamp": 1796136307644
+      }
+    ],
+    "4.1 Implementar `ITransactionParser`": [
+      {
+        "executionId": "c2a9615e-b2d8-4306-a65b-554f650ac9b5",
+        "chatSessionId": "sess_e675f730-d88e-4455-8f0f-4f1cadbf778f",
+        "timestamp": 1796136179046
+      },
+      {
+        "executionId": "c2a9615e-b2d8-4306-a65b-554f650ac9b5",
+        "chatSessionId": "sess_e675f730-d88e-4455-8f0f-4f1cadbf778f",
+        "timestamp": 1796136313970
+      },
+      {
+        "executionId": "c2a9615e-b2d8-4306-a65b-554f650ac9b5",
+        "chatSessionId": "sess_e675f730-d88e-4455-8f0f-4f1cadbf778f",
+        "timestamp": 1796136388840
+      }
+    ],
+    "5.1 Implementar `ITransactionValidator`": [
+      {
+        "executionId": "c2a9615e-b2d8-4306-a65b-554f650ac9b5",
+        "chatSessionId": "sess_e675f730-d88e-4455-8f0f-4f1cadbf778f",
+        "timestamp": 1796136179118
+      },
+      {
+        "executionId": "c2a9615e-b2d8-4306-a65b-554f650ac9b5",
+        "chatSessionId": "sess_e675f730-d88e-4455-8f0f-4f1cadbf778f",
+        "timestamp": 1796136314714
+      },
+      {
+        "executionId": "c2a9615e-b2d8-4306-a65b-554f650ac9b5",
+        "chatSessionId": "sess_e675f730-d88e-4455-8f0f-4f1cadbf778f",
+        "timestamp": 1796136389573
+      }
+    ],
+    "6.1 Implementar `ICommissionCalculator`": [
+      {
+        "executionId": "c2a9615e-b2d8-4306-a65b-554f650ac9b5",
+        "chatSessionId": "sess_e675f730-d88e-4455-8f0f-4f1cadbf778f",
+        "timestamp": 1796136179189
+      },
+      {
+        "executionId": "c2a9615e-b2d8-4306-a65b-554f650ac9b5",
+        "chatSessionId": "sess_e675f730-d88e-4455-8f0f-4f1cadbf778f",
+        "timestamp": 1796136315522
+      },
+      {
+        "executionId": "c2a9615e-b2d8-4306-a65b-554f650ac9b5",
+        "chatSessionId": "sess_e675f730-d88e-4455-8f0f-4f1cadbf778f",
+        "timestamp": 1796136390372
+      }
+    ],
+    "7.1 Implementar `IPanProtector`": [
+      {
+        "executionId": "c2a9615e-b2d8-4306-a65b-554f650ac9b5",
+        "chatSessionId": "sess_e675f730-d88e-4455-8f0f-4f1cadbf778f",
+        "timestamp": 1796136179257
+      },
+      {
+        "executionId": "c2a9615e-b2d8-4306-a65b-554f650ac9b5",
+        "chatSessionId": "sess_e675f730-d88e-4455-8f0f-4f1cadbf778f",
+        "timestamp": 1796136316051
+      },
+      {
+        "executionId": "c2a9615e-b2d8-4306-a65b-554f650ac9b5",
+        "chatSessionId": "sess_e675f730-d88e-4455-8f0f-4f1cadbf778f",
+        "timestamp": 1796136390889
+      }
+    ],
+    "8. Checkpoint - Componentes puros": [
+      {
+        "executionId": "c2a9615e-b2d8-4306-a65b-554f650ac9b5",
+        "chatSessionId": "sess_e675f730-d88e-4455-8f0f-4f1cadbf778f",
+        "timestamp": 1796136179319
+      },
+      {
+        "executionId": "c2a9615e-b2d8-4306-a65b-554f650ac9b5",
+        "chatSessionId": "sess_e675f730-d88e-4455-8f0f-4f1cadbf778f",
+        "timestamp": 1796136394846
+      },
+      {
+        "executionId": "c2a9615e-b2d8-4306-a65b-554f650ac9b5",
+        "chatSessionId": "sess_e675f730-d88e-4455-8f0f-4f1cadbf778f",
+        "timestamp": 1796136425715
+      }
+    ],
+    "9.1 Implementar `ITransactionRepository` con `NpgsqlDataSource`": [
+      {
+        "executionId": "c2a9615e-b2d8-4306-a65b-554f650ac9b5",
+        "chatSessionId": "sess_e675f730-d88e-4455-8f0f-4f1cadbf778f",
+        "timestamp": 1796136179384
+      },
+      {
+        "executionId": "c2a9615e-b2d8-4306-a65b-554f650ac9b5",
+        "chatSessionId": "sess_e675f730-d88e-4455-8f0f-4f1cadbf778f",
+        "timestamp": 1796136431748
+      },
+      {
+        "executionId": "c2a9615e-b2d8-4306-a65b-554f650ac9b5",
+        "chatSessionId": "sess_e675f730-d88e-4455-8f0f-4f1cadbf778f",
+        "timestamp": 1796136506956
+      }
+    ],
+    "10.1 Implementar la resolución de estado de cliente": [
+      {
+        "executionId": "c2a9615e-b2d8-4306-a65b-554f650ac9b5",
+        "chatSessionId": "sess_e675f730-d88e-4455-8f0f-4f1cadbf778f",
+        "timestamp": 1796136179439
+      },
+      {
+        "executionId": "c2a9615e-b2d8-4306-a65b-554f650ac9b5",
+        "chatSessionId": "sess_e675f730-d88e-4455-8f0f-4f1cadbf778f",
+        "timestamp": 1796136432018
+      },
+      {
+        "executionId": "c2a9615e-b2d8-4306-a65b-554f650ac9b5",
+        "chatSessionId": "sess_e675f730-d88e-4455-8f0f-4f1cadbf778f",
+        "timestamp": 1796136505397
+      }
+    ],
+    "11.1 Implementar `IWebhookNotifier` como cliente tipado": [
+      {
+        "executionId": "c2a9615e-b2d8-4306-a65b-554f650ac9b5",
+        "chatSessionId": "sess_e675f730-d88e-4455-8f0f-4f1cadbf778f",
+        "timestamp": 1796136179534
+      },
+      {
+        "executionId": "c2a9615e-b2d8-4306-a65b-554f650ac9b5",
+        "chatSessionId": "sess_e675f730-d88e-4455-8f0f-4f1cadbf778f",
+        "timestamp": 1796136432830
+      },
+      {
+        "executionId": "c2a9615e-b2d8-4306-a65b-554f650ac9b5",
+        "chatSessionId": "sess_e675f730-d88e-4455-8f0f-4f1cadbf778f",
+        "timestamp": 1796136507604
+      }
+    ],
+    "12.1 Implementar `ITransactionReader`": [
+      {
+        "executionId": "c2a9615e-b2d8-4306-a65b-554f650ac9b5",
+        "chatSessionId": "sess_e675f730-d88e-4455-8f0f-4f1cadbf778f",
+        "timestamp": 1796136179613
+      },
+      {
+        "executionId": "c2a9615e-b2d8-4306-a65b-554f650ac9b5",
+        "chatSessionId": "sess_e675f730-d88e-4455-8f0f-4f1cadbf778f",
+        "timestamp": 1796136433518
+      },
+      {
+        "executionId": "c2a9615e-b2d8-4306-a65b-554f650ac9b5",
+        "chatSessionId": "sess_e675f730-d88e-4455-8f0f-4f1cadbf778f",
+        "timestamp": 1796136506147
+      }
+    ],
+    "13.1 Implementar `IBatchOrchestrator`": [
+      {
+        "executionId": "c2a9615e-b2d8-4306-a65b-554f650ac9b5",
+        "chatSessionId": "sess_e675f730-d88e-4455-8f0f-4f1cadbf778f",
+        "timestamp": 1796136179723
+      },
+      {
+        "executionId": "c2a9615e-b2d8-4306-a65b-554f650ac9b5",
+        "chatSessionId": "sess_e675f730-d88e-4455-8f0f-4f1cadbf778f",
+        "timestamp": 1796136510260
+      },
+      {
+        "executionId": "c2a9615e-b2d8-4306-a65b-554f650ac9b5",
+        "chatSessionId": "sess_e675f730-d88e-4455-8f0f-4f1cadbf778f",
+        "timestamp": 1796136607996
+      }
+    ],
+    "14.1 Reescribir `Program.cs` con el Host genérico": [
+      {
+        "executionId": "c2a9615e-b2d8-4306-a65b-554f650ac9b5",
+        "chatSessionId": "sess_e675f730-d88e-4455-8f0f-4f1cadbf778f",
+        "timestamp": 1796136179806
+      },
+      {
+        "executionId": "c2a9615e-b2d8-4306-a65b-554f650ac9b5",
+        "chatSessionId": "sess_e675f730-d88e-4455-8f0f-4f1cadbf778f",
+        "timestamp": 1796136610714
+      },
+      {
+        "executionId": "c2a9615e-b2d8-4306-a65b-554f650ac9b5",
+        "chatSessionId": "sess_e675f730-d88e-4455-8f0f-4f1cadbf778f",
+        "timestamp": 1796136710635
+      }
+    ],
+    "14.2 Configurar `appsettings.json`, secretos y TLS": [
+      {
+        "executionId": "c2a9615e-b2d8-4306-a65b-554f650ac9b5",
+        "chatSessionId": "sess_e675f730-d88e-4455-8f0f-4f1cadbf778f",
+        "timestamp": 1796136179872
+      },
+      {
+        "executionId": "c2a9615e-b2d8-4306-a65b-554f650ac9b5",
+        "chatSessionId": "sess_e675f730-d88e-4455-8f0f-4f1cadbf778f",
+        "timestamp": 1796136713941
+      },
+      {
+        "executionId": "c2a9615e-b2d8-4306-a65b-554f650ac9b5",
+        "chatSessionId": "sess_e675f730-d88e-4455-8f0f-4f1cadbf778f",
+        "timestamp": 1796136779710
+      }
+    ],
+    "15. Checkpoint - Batch integrado": [
+      {
+        "executionId": "c2a9615e-b2d8-4306-a65b-554f650ac9b5",
+        "chatSessionId": "sess_e675f730-d88e-4455-8f0f-4f1cadbf778f",
+        "timestamp": 1796136179936
+      },
+      {
+        "executionId": "c2a9615e-b2d8-4306-a65b-554f650ac9b5",
+        "chatSessionId": "sess_e675f730-d88e-4455-8f0f-4f1cadbf778f",
+        "timestamp": 1796136783205
+      },
+      {
+        "executionId": "c2a9615e-b2d8-4306-a65b-554f650ac9b5",
+        "chatSessionId": "sess_e675f730-d88e-4455-8f0f-4f1cadbf778f",
+        "timestamp": 1796136802488
+      }
+    ],
+    "17. Checkpoint final - Ensure all tests pass": [
+      {
+        "executionId": "c2a9615e-b2d8-4306-a65b-554f650ac9b5",
+        "chatSessionId": "sess_e675f730-d88e-4455-8f0f-4f1cadbf778f",
+        "timestamp": 1796136180003
+      },
+      {
+        "executionId": "c2a9615e-b2d8-4306-a65b-554f650ac9b5",
+        "chatSessionId": "sess_e675f730-d88e-4455-8f0f-4f1cadbf778f",
+        "timestamp": 1796136805471
+      },
+      {
+        "executionId": "c2a9615e-b2d8-4306-a65b-554f650ac9b5",
+        "chatSessionId": "sess_e675f730-d88e-4455-8f0f-4f1cadbf778f",
+        "timestamp": 1796136825336
+      }
+    ],
+    "1. Preparar el proyecto y la solución de pruebas": [
+      {
+        "executionId": "c2a9615e-b2d8-4306-a65b-554f650ac9b5",
+        "chatSessionId": "sess_e675f730-d88e-4455-8f0f-4f1cadbf778f",
+        "timestamp": 1796136307065
+      }
+    ],
+    "3. Modelos y opciones de configuración": [
+      {
+        "executionId": "c2a9615e-b2d8-4306-a65b-554f650ac9b5",
+        "chatSessionId": "sess_e675f730-d88e-4455-8f0f-4f1cadbf778f",
+        "timestamp": 1796136307730
+      }
+    ],
+    "2. Esquema de base de datos y migraciones versionadas": [
+      {
+        "executionId": "c2a9615e-b2d8-4306-a65b-554f650ac9b5",
+        "chatSessionId": "sess_e675f730-d88e-4455-8f0f-4f1cadbf778f",
+        "timestamp": 1796136388073
+      }
+    ],
+    "4. Parser y Pretty_Printer de transacciones": [
+      {
+        "executionId": "c2a9615e-b2d8-4306-a65b-554f650ac9b5",
+        "chatSessionId": "sess_e675f730-d88e-4455-8f0f-4f1cadbf778f",
+        "timestamp": 1796136388989
+      }
+    ],
+    "5. Validador de transacciones": [
+      {
+        "executionId": "c2a9615e-b2d8-4306-a65b-554f650ac9b5",
+        "chatSessionId": "sess_e675f730-d88e-4455-8f0f-4f1cadbf778f",
+        "timestamp": 1796136389655
+      }
+    ],
+    "6. Calculador de comisión": [
+      {
+        "executionId": "c2a9615e-b2d8-4306-a65b-554f650ac9b5",
+        "chatSessionId": "sess_e675f730-d88e-4455-8f0f-4f1cadbf778f",
+        "timestamp": 1796136390462
+      }
+    ],
+    "7. Protección y enmascaramiento de PAN": [
+      {
+        "executionId": "c2a9615e-b2d8-4306-a65b-554f650ac9b5",
+        "chatSessionId": "sess_e675f730-d88e-4455-8f0f-4f1cadbf778f",
+        "timestamp": 1796136390985
+      }
+    ],
+    "10. Catálogo de clientes y enriquecimiento": [
+      {
+        "executionId": "c2a9615e-b2d8-4306-a65b-554f650ac9b5",
+        "chatSessionId": "sess_e675f730-d88e-4455-8f0f-4f1cadbf778f",
+        "timestamp": 1796136505463
+      }
+    ],
+    "12. Lector por flujo": [
+      {
+        "executionId": "c2a9615e-b2d8-4306-a65b-554f650ac9b5",
+        "chatSessionId": "sess_e675f730-d88e-4455-8f0f-4f1cadbf778f",
+        "timestamp": 1796136506255
+      }
+    ],
+    "9. Repositorio de transacciones": [
+      {
+        "executionId": "c2a9615e-b2d8-4306-a65b-554f650ac9b5",
+        "chatSessionId": "sess_e675f730-d88e-4455-8f0f-4f1cadbf778f",
+        "timestamp": 1796136507032
+      }
+    ],
+    "11. Notificador de webhook": [
+      {
+        "executionId": "c2a9615e-b2d8-4306-a65b-554f650ac9b5",
+        "chatSessionId": "sess_e675f730-d88e-4455-8f0f-4f1cadbf778f",
+        "timestamp": 1796136507667
+      }
+    ],
+    "13. Orquestador del batch": [
+      {
+        "executionId": "c2a9615e-b2d8-4306-a65b-554f650ac9b5",
+        "chatSessionId": "sess_e675f730-d88e-4455-8f0f-4f1cadbf778f",
+        "timestamp": 1796136608114
+      }
+    ],
+    "14. Cableado y configuración": [
+      {
+        "executionId": "c2a9615e-b2d8-4306-a65b-554f650ac9b5",
+        "chatSessionId": "sess_e675f730-d88e-4455-8f0f-4f1cadbf778f",
+        "timestamp": 1796136779848
+      }
+    ]
+  }
+}

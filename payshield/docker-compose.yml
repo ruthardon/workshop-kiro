@@ -1,0 +1,18 @@
+# PostgreSQL local para desarrollo. La contraseña se toma de la variable de entorno
+# POSTGRES_PASSWORD (ver .env.example); no se versiona ningún secreto.
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: payshield
+      POSTGRES_USER: payshield
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Defina POSTGRES_PASSWORD}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      # Los scripts se ejecutan en orden alfabético solo al crear el volumen por primera vez.
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./database/seed.sql:/docker-entrypoint-initdb.d/02-seed.sql:ro
+      - payshield-data:/var/lib/postgresql/data
+volumes:
+  payshield-data:
